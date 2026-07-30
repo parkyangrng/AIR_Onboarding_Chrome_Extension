@@ -1,0 +1,119 @@
+/* Floating launcher button — anchors bottom-right of the portal viewport.
+ * Uses a very high z-index so it doesn't get hidden by the admin portal's
+ * own dialogs. All selectors are namespaced under #rc-agent-* so we don't
+ * collide with the portal's stylesheet. Palette: RingCentral AIR blue.
+ */
+
+#rc-agent-launcher-wrap {
+  all: initial;
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483646;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+}
+#rc-agent-launcher {
+  all: initial;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: linear-gradient(95deg, #FF7A00 0%, #E85D00 100%);
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(255, 122, 0, 0.32), 0 2px 6px rgba(0, 0, 0, 0.12);
+  user-select: none;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+#rc-agent-launcher-gear {
+  all: initial;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #E85D00;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14), 0 1px 4px rgba(0, 0, 0, 0.08);
+  user-select: none;
+  transition: transform .15s ease, box-shadow .12s ease, background .12s ease;
+  border: 1px solid rgba(255, 122, 0, 0.28);
+}
+#rc-agent-launcher-gear:hover {
+  background: #e0f4fc;
+  transform: rotate(35deg);
+}
+#rc-agent-launcher-gear:active {
+  transform: rotate(70deg);
+}
+#rc-agent-hint {
+  all: initial;
+  position: fixed;
+  right: 18px;
+  bottom: 72px;
+  max-width: 320px;
+  z-index: 2147483647;
+  display: block;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #002855;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 10px 30px rgba(0, 40, 85, 0.32);
+  animation: rc-agent-hint-in .18s ease-out;
+}
+@keyframes rc-agent-hint-in {
+  from { transform: translateY(6px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+#rc-agent-launcher:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(255, 122, 0, 0.36), 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+#rc-agent-launcher:active {
+  transform: translateY(0);
+}
+#rc-agent-launcher .rc-agent-launcher-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b5f5cd;
+  box-shadow: 0 0 6px #b5f5cd;
+}
+#rc-agent-launcher svg {
+  color: #fff;
+}
+#rc-agent-launcher .rc-agent-launcher-label {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+/* Highlight ring used by the DOM walkthrough mode. */
+.rc-agent-highlight {
+  position: absolute;
+  pointer-events: none;
+  border: 3px solid #FF7A00;
+  border-radius: 8px;
+  box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.28), 0 0 22px rgba(255, 122, 0, 0.48);
+  z-index: 2147483645;
+  animation: rc-agent-pulse 1.4s ease-in-out infinite;
+}
+@keyframes rc-agent-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.28), 0 0 22px rgba(255, 122, 0, 0.48); }
+  50%      { box-shadow: 0 0 0 8px rgba(255, 122, 0, 0.12), 0 0 30px rgba(255, 122, 0, 0.58); }
+}

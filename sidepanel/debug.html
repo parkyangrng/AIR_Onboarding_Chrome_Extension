@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIR_onboarding Debug</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body class="rc-debug-window">
+  <header class="rc-debug-window-header">
+    <div>
+      <div class="rc-debug-window-title">AIR log</div>
+      <div id="rc-debug-window-status" class="rc-debug-window-sub">Loading backend transactions…</div>
+    </div>
+    <div class="rc-debug-window-actions">
+      <button id="rc-debug-refresh" class="rc-chip" type="button">Refresh</button>
+      <button id="rc-debug-test" class="rc-chip" type="button">Test connection</button>
+      <button id="rc-debug-clear" class="rc-chip" type="button">Clear log</button>
+    </div>
+  </header>
+
+  <main class="rc-debug-window-main">
+    <section class="rc-debug-section">
+      <div class="rc-debug-section-title">Session</div>
+      <div id="rc-debug-token" class="rc-debug-card">No token yet.</div>
+      <div id="rc-debug-csrf" class="rc-debug-card">No CSRF token seen yet.</div>
+    </section>
+
+    <section class="rc-debug-section">
+      <div class="rc-debug-section-title">API calls <span id="rc-debug-calls-count" class="rc-debug-count"></span></div>
+      <ol id="rc-debug-calls" class="rc-debug-list"></ol>
+    </section>
+
+    <section class="rc-debug-section">
+      <div class="rc-debug-section-title">Token captures <span id="rc-debug-captures-count" class="rc-debug-count"></span></div>
+      <ol id="rc-debug-captures" class="rc-debug-list"></ol>
+    </section>
+
+    <section class="rc-debug-section">
+      <div class="rc-debug-section-title">Events <span id="rc-debug-events-count" class="rc-debug-count"></span></div>
+      <ol id="rc-debug-events" class="rc-debug-list"></ol>
+    </section>
+  </main>
+
+  <script type="module" src="debug-window.js"></script>
+</body>
+</html>

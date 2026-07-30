@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AIR_onboarding — Your AI Receptionist Setup Assistant — Settings</title>
+  <style>
+    :root {
+      --rc-blue:   #FF7A00;
+      --rc-blue-2: #E85D00;
+      --rc-navy:   #002855;
+      /* Legacy aliases so any unmigrated rules stay branded. */
+      --rc-orange:   var(--rc-blue);
+      --rc-orange-2: var(--rc-blue-2);
+      --rc-ink: #1a1a22;
+      --rc-ink-2: #4a4a55;
+      --rc-line: #e6e7ec;
+      --rc-bg-2: #f7f7fa;
+    }
+    body {
+      font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+      color: var(--rc-ink);
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .sub { color: var(--rc-ink-2); margin-bottom: 28px; }
+    fieldset {
+      border: 1px solid var(--rc-line);
+      border-radius: 12px;
+      margin: 0 0 20px;
+      padding: 14px 18px 18px;
+    }
+    legend { font-weight: 600; padding: 0 6px; }
+    label.row {
+      display: block;
+      margin: 12px 0;
+    }
+    .row .label { font-weight: 500; margin-bottom: 4px; }
+    .row .hint { font-size: 12px; color: var(--rc-ink-2); margin-top: 4px; }
+    input[type="text"], input[type="password"], select {
+      font: inherit;
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--rc-line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--rc-ink);
+    }
+    input[type="range"] { width: 100%; }
+    .inline { display: flex; align-items: center; gap: 10px; }
+    .btn-row { display: flex; gap: 10px; margin-top: 20px; }
+    .btn {
+      font: inherit; font-weight: 600;
+      padding: 9px 16px;
+      border: 1px solid var(--rc-line);
+      background: #fff;
+      color: var(--rc-ink);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(95deg, var(--rc-blue) 0%, var(--rc-blue-2) 100%);
+      color: #fff;
+      border-color: transparent;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 4px 14px rgba(255, 122, 0, 0.32);
+    }
+    .saved {
+      font-size: 13px; color: #1e7a3b;
+      margin-left: 8px;
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+    .saved.show { opacity: 1; }
+    a { color: var(--rc-blue-2); }
+    a:hover { color: var(--rc-blue); }
+  </style>
+</head>
+<body>
+  <h1>AIR_onboarding — Your AI Receptionist Setup Assistant</h1>
+  <div class="sub">Settings — voice output, optional Claude routing, and preview controls.</div>
+
+  <fieldset>
+    <legend>Voice</legend>
+    <label class="row">
+      <span class="inline"><input type="checkbox" id="voiceEnabled" /> <span>Speak responses aloud</span></span>
+      <div class="hint">When ElevenLabs is configured below, the assistant uses those voices; otherwise it uses your browser's built-in speech synthesis.</div>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>ElevenLabs (high-quality voices)</legend>
+    <label class="row">
+      <div class="label">ElevenLabs API key</div>
+      <input type="password" id="elevenLabsKey" autocomplete="off" placeholder="sk_…" />
+      <div class="hint">
+        Recommended for natural-sounding voice. Stored locally in your browser only.
+        Get a key at <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io</a>.
+        Voices load automatically as soon as you paste a valid key.
+      </div>
+    </label>
+    <div class="row">
+      <div class="label">Voice</div>
+      <div class="inline" style="align-items: stretch; margin-bottom: 6px;">
+        <input type="search" id="elevenLabsVoiceFilter" placeholder="Filter voices — try 'female', 'british', 'Rachel'…" style="flex:1;" />
+        <button class="btn" type="button" id="loadElevenVoices" title="Reload voices from your ElevenLabs account">↻</button>
+      </div>
+      <div class="inline" style="align-items: stretch;">
+        <select id="elevenLabsVoiceId" style="flex:1;" size="8" aria-label="ElevenLabs voice"><option value="">— paste your API key above to load voices —</option></select>
+        <div style="display: flex; flex-direction: column; gap: 6px; width: 130px;">
+          <button class="btn" type="button" id="previewSelectedVoice" title="Preview the selected voice using ElevenLabs's free sample clip">🔊 Preview</button>
+          <button class="btn btn-primary" type="button" id="useSelectedVoice" title="Use this voice as Aria's voice">Use this voice</button>
+        </div>
+      </div>
+      <div class="hint" style="margin-top: 6px;">
+        Currently active: <strong id="elevenLabsActiveVoice" style="color: var(--rc-blue-2);">none</strong> ·
+        <span id="elevenLabsVoiceCount">0 loaded</span>.
+        Popular built-in choices include Rachel, Adam, Bella, Antoni, Domi, and Josh.
+        Cloned / professional voices from your ElevenLabs account also show up here.
+      </div>
+    </div>
+    <label class="row">
+      <div class="label">Model</div>
+      <select id="elevenLabsModel">
+        <option value="eleven_turbo_v2_5">Turbo v2.5 — fastest, recommended for chat</option>
+        <option value="eleven_multilingual_v2">Multilingual v2 — best quality</option>
+        <option value="eleven_flash_v2_5">Flash v2.5 — lowest latency</option>
+        <option value="eleven_monolingual_v1">Monolingual v1 — legacy</option>
+      </select>
+    </label>
+    <label class="row">
+      <div class="label">Stability (<span id="elevenLabsStabilityOut">0.50</span>)</div>
+      <input type="range" id="elevenLabsStability" min="0" max="1" step="0.05" value="0.5" />
+      <div class="hint">Lower = more expressive variation; higher = more consistent.</div>
+    </label>
+    <label class="row">
+      <div class="label">Similarity (<span id="elevenLabsSimilarityOut">0.75</span>)</div>
+      <input type="range" id="elevenLabsSimilarity" min="0" max="1" step="0.05" value="0.75" />
+      <div class="hint">How closely the output should mimic the reference voice.</div>
+    </label>
+    <label class="row">
+      <div class="label">Style (<span id="elevenLabsStyleOut">0.00</span>)</div>
+      <input type="range" id="elevenLabsStyle" min="0" max="1" step="0.05" value="0" />
+      <div class="hint">Style exaggeration — leave near 0 for natural narration.</div>
+    </label>
+    <label class="row">
+      <span class="inline"><input type="checkbox" id="elevenLabsSpeakerBoost" checked /> <span>Speaker boost</span></span>
+    </label>
+    <div class="btn-row" style="margin-top: 6px;">
+      <button class="btn btn-primary" type="button" id="previewEleven">Preview with ElevenLabs</button>
+      <span id="elevenStatus" class="hint" style="align-self:center;"></span>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Browser fallback voice</legend>
+    <label class="row">
+      <div class="label">Voice</div>
+      <select id="voiceName"><option value="">System default</option></select>
+      <div class="hint">Used only if ElevenLabs is not configured or its call fails. Available voices come from your operating system.</div>
+    </label>
+    <label class="row">
+      <div class="label">Rate (<span id="voiceRateOut">1.0</span>×)</div>
+      <input type="range" id="voiceRate" min="0.6" max="1.6" step="0.05" value="1.0" />
+    </label>
+    <label class="row">
+      <div class="label">Pitch (<span id="voicePitchOut">1.0</span>)</div>
+      <input type="range" id="voicePitch" min="0.5" max="1.5" step="0.05" value="1.0" />
+    </label>
+    <button class="btn" type="button" id="previewVoice">Preview browser voice</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Smarter routing (optional)</legend>
+    <label class="row">
+      <div class="label">Anthropic API key</div>
+      <input type="password" id="claudeKey" autocomplete="off" placeholder="sk-ant-…" />
+      <div class="hint">
+        Optional. When set, free-form requests that don't match a built-in command get routed
+        to Claude for natural-language understanding. Without a key, the assistant still handles
+        the canonical onboarding commands. Stored locally in your browser only.
+        Get a key at <a href="https://console.anthropic.com/" target="_blank" rel="noopener">console.anthropic.com</a>.
+      </div>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Cache</legend>
+    <div class="row">
+      <div class="label">AIR working cache</div>
+      <div class="hint">
+        Clears saved company profile, checklist progress, cached account/extension IDs,
+        captured portal token/CSRF, and debug log. Voice settings and API keys stay saved.
+      </div>
+      <div class="btn-row" style="margin-top: 10px;">
+        <button class="btn" type="button" id="clearCache">Clear cache</button>
+        <span id="cacheStatus" class="hint" style="align-self:center;"></span>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" type="button" id="save">Save</button>
+    <button class="btn" type="button" id="reset">Reset to defaults</button>
+    <span class="saved" id="savedNote">Saved.</span>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

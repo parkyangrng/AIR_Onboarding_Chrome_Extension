@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIR_onboarding — Your AI Receptionist Setup Assistant</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="rc-header">
+    <div class="rc-header-row">
+      <div class="rc-logo" aria-hidden="true">
+        <span class="rc-logo-dot"></span>
+      </div>
+      <div class="rc-header-text">
+        <div class="rc-header-title">RingCentral AIR Onboarding</div>
+        <div class="rc-header-sub" id="rc-status">Connecting…</div>
+      </div>
+      <button id="rc-help" class="rc-icon-btn" title="Open the admin help center" aria-label="Open the admin help center">?</button>
+      <button id="rc-debug-btn" class="rc-icon-btn" title="Open debug side window (token, API call history)" aria-label="Open debug side window">🐞</button>
+      <button id="rc-settings" class="rc-icon-btn" title="Open extension options" aria-label="Open extension options">⚙</button>
+    </div>
+  </header>
+
+  <!-- Debug pane — collapsed by default; reveals token state, capture
+       history, recent API calls, manual token-paste, and Test Connection. -->
+  <section id="rc-debug" class="rc-debug hidden" aria-label="Debug panel">
+    <div class="rc-debug-head">
+      <span class="rc-debug-title">Debug</span>
+      <div class="rc-debug-head-actions">
+        <button id="rc-debug-refresh" class="rc-chip" type="button">Refresh</button>
+        <button id="rc-debug-test" class="rc-chip" type="button">Test connection</button>
+        <button id="rc-debug-clear" class="rc-chip" type="button">Clear log</button>
+        <button id="rc-debug-close" class="rc-icon-btn" title="Close" aria-label="Close debug panel">×</button>
+      </div>
+    </div>
+
+    <div class="rc-debug-body">
+      <div class="rc-debug-section">
+        <div class="rc-debug-section-title">Current token</div>
+        <div id="rc-debug-token" class="rc-debug-card">No token yet.</div>
+      </div>
+
+      <div class="rc-debug-section">
+        <div class="rc-debug-section-title">Manual token override</div>
+        <div class="rc-debug-manual">
+          <input id="rc-debug-manual-input" type="text" placeholder="Paste a bearer token here…" autocomplete="off" />
+          <button id="rc-debug-manual-set" class="rc-btn" type="button">Use it</button>
+          <button id="rc-debug-clear-token" class="rc-btn" type="button">Forget</button>
+        </div>
+        <div class="rc-debug-hint">Tip: open DevTools on a service.ringcentral.com tab → Network → pick any XHR → copy the <code>Authorization</code> header value.</div>
+      </div>
+
+      <div class="rc-debug-section">
+        <div class="rc-debug-section-title">Token captures <span id="rc-debug-captures-count" class="rc-debug-count"></span></div>
+        <ol id="rc-debug-captures" class="rc-debug-list"></ol>
+      </div>
+
+      <div class="rc-debug-section">
+        <div class="rc-debug-section-title">API calls <span id="rc-debug-calls-count" class="rc-debug-count"></span></div>
+        <ol id="rc-debug-calls" class="rc-debug-list"></ol>
+      </div>
+
+      <div class="rc-debug-section">
+        <div class="rc-debug-section-title">Events <span id="rc-debug-events-count" class="rc-debug-count"></span></div>
+        <ol id="rc-debug-events" class="rc-debug-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Onboarding checklist. Items are completed by Aria when the user
+       runs setBusinessAddress / setBusinessHours, and can be toggled
+       manually for users who do the change in the web UI. -->
+  <section id="rc-progress" class="rc-progress" aria-label="Onboarding checklist">
+    <div class="rc-progress-title">Your onboarding</div>
+    <ul id="rc-progress-list" class="rc-progress-list"></ul>
+  </section>
+
+  <main id="rc-transcript" class="rc-transcript" aria-live="polite"></main>
+
+  <div id="rc-confirm" class="rc-confirm hidden">
+    <div class="rc-confirm-text" id="rc-confirm-text"></div>
+    <div class="rc-confirm-actions">
+      <button id="rc-confirm-yes" class="rc-btn rc-btn-primary">Confirm</button>
+      <button id="rc-confirm-no" class="rc-btn">Cancel</button>
+    </div>
+  </div>
+
+  <form id="rc-form" class="rc-input">
+    <button id="rc-mic" class="rc-mic-btn" type="button" aria-label="Speak" title="Push to talk">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="3" width="6" height="12" rx="3"/>
+        <path d="M5 11a7 7 0 0 0 14 0"/>
+        <path d="M12 18v3"/>
+      </svg>
+    </button>
+    <input id="rc-text" class="rc-text" type="text" autocomplete="off" placeholder="Type or speak — e.g. 'what are my business hours?'" />
+    <button id="rc-send" class="rc-btn rc-btn-primary" type="submit">Send</button>
+  </form>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
